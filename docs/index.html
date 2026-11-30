@@ -1,0 +1,399 @@
+<title>Quiet Block</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+  /* Layout: single-column landing page, hero → features → install cards → footer */
+  :root {
+    --bg: #fafafa;
+    --bg-card: #ffffff;
+    --fg: #111118;
+    --fg-muted: #555566;
+    --accent: #6c63ff;
+    --accent-glow: rgba(108, 99, 255, 0.15);
+    --border: #e0e0e8;
+    --radius: 14px;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c0c18;
+      --bg-card: #14142a;
+      --fg: #e8e8f0;
+      --fg-muted: #8888aa;
+      --accent: #8b83ff;
+      --accent-glow: rgba(139, 131, 255, 0.12);
+      --border: #252540;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c0c18;
+    --bg-card: #14142a;
+    --fg: #e8e8f0;
+    --fg-muted: #8888aa;
+    --accent: #8b83ff;
+    --accent-glow: rgba(139, 131, 255, 0.12);
+    --border: #252540;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+  }
+
+  .wrap { max-width: 820px; margin: 0 auto; }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 4rem 0 3rem;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 4rem);
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-glow);
+    color: var(--accent);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.03em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 1rem;
+    text-wrap: balance;
+  }
+  .hero h1 .accent { color: var(--accent); }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--fg-muted);
+    max-width: 540px;
+    margin: 0 auto 2rem;
+  }
+
+  /* Shield icon */
+  .shield-icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--accent), #4f46e5);
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: white;
+    font-family: var(--font-display);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 32px var(--accent-glow);
+  }
+
+  /* Features */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 3rem;
+  }
+  .feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+  }
+  .feature-card .icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+  }
+  .feature-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.4rem;
+  }
+  .feature-card p {
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+    margin: 0;
+  }
+
+  /* Section headings */
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 0.5rem;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    margin: 0 0 2rem;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Install cards */
+  .install-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 3rem;
+  }
+  .install-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .install-card:hover { border-color: var(--accent); }
+  .install-card .browser-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+  .install-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.3rem;
+  }
+  .install-card .compat {
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 0 0 0.6rem;
+    letter-spacing: 0.02em;
+  }
+  .install-card p {
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* Steps */
+  .steps {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .steps h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 1rem;
+    text-align: center;
+  }
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  .step:last-child { margin-bottom: 0; }
+  .step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: var(--font-display);
+  }
+  .step-text {
+    font-size: 0.9rem;
+    padding-top: 3px;
+  }
+  .step-text code {
+    background: var(--accent-glow);
+    color: var(--accent);
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 0.82rem;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    padding: 1.2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .stat { text-align: center; }
+  .stat .num {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .lbl {
+    font-size: 0.75rem;
+    color: var(--fg-muted);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 2rem 0 3rem;
+    border-top: 1px solid var(--border);
+    color: var(--fg-muted);
+    font-size: 0.8rem;
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+</style>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="shield-icon">Q</div>
+    <div class="hero-badge">Open Source &middot; Free Forever</div>
+    <h1>Block ads.<br><span class="accent">Not your websites.</span></h1>
+    <p>A lightweight ad blocker that kills YouTube video ads, Netflix ad-tier interruptions, and 200+ ad networks across the web without breaking a single page.</p>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="num">200+</div>
+      <div class="lbl">Ad networks blocked</div>
+    </div>
+    <div class="stat">
+      <div class="num">6</div>
+      <div class="lbl">Browsers supported</div>
+    </div>
+    <div class="stat">
+      <div class="num">0</div>
+      <div class="lbl">Websites broken</div>
+    </div>
+    <div class="stat">
+      <div class="num">&lt;1MB</div>
+      <div class="lbl">Extension size</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">What it blocks</h2>
+  <p class="section-sub">Three layers of protection that work together.</p>
+
+  <div class="features">
+    <div class="feature-card">
+      <div class="icon">&#9654;&#65039;</div>
+      <h3>YouTube Video Ads</h3>
+      <p>Skips pre-roll, mid-roll, and overlay ads. Handles unskippable ads by fast-forwarding. Removes sidebar promoted content.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">&#127916;</div>
+      <h3>Netflix Ad-Tier</h3>
+      <p>Detects and skips ad breaks on Netflix's ad-supported plan. Hides ad overlays and countdown timers.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">&#127760;</div>
+      <h3>200+ Ad Networks</h3>
+      <p>Blocks requests to Google Ads, DoubleClick, Taboola, Outbrain, Criteo, Amazon Ads, and 194 more at the network level.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">&#128683;</div>
+      <h3>Popups &amp; Overlays</h3>
+      <p>Kills popup ads, removes ad iframes, hides sticky banners, and restores scroll when sites lock it behind overlays.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">&#128065;&#65039;</div>
+      <h3>Tracking Protection</h3>
+      <p>Blocks Facebook Pixel, Google Analytics collection, Hotjar, and 20+ session-recording and fingerprinting scripts.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">&#128230;</div>
+      <h3>Cookie Banners</h3>
+      <p>Hides common cookie consent banners so you can browse without dismissing popups on every site.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Works on your browser</h2>
+  <p class="section-sub">One extension, every browser. Same protection everywhere.</p>
+
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="browser-icon">&#127918;</div>
+      <h3>Opera GX</h3>
+      <div class="compat">Manifest V3</div>
+      <p>Chromium-based. Load unpacked from extensions page.</p>
+    </div>
+    <div class="install-card">
+      <div class="browser-icon">&#127758;</div>
+      <h3>Microsoft Edge</h3>
+      <div class="compat">Manifest V3</div>
+      <p>Go to edge://extensions, enable Developer mode, load unpacked.</p>
+    </div>
+    <div class="install-card">
+      <div class="browser-icon">&#128270;</div>
+      <h3>Tor Browser</h3>
+      <div class="compat">Firefox Manifest V3</div>
+      <p>Firefox-based. Install via about:debugging or as a temporary add-on.</p>
+    </div>
+    <div class="install-card">
+      <div class="browser-icon">&#128274;</div>
+      <h3>Mullvad Browser</h3>
+      <div class="compat">Firefox Manifest V3</div>
+      <p>Firefox-based. Same install as Tor. Compatible with Gecko 109+.</p>
+    </div>
+  </div>
+
+  <div class="steps">
+    <h3>Install in 3 steps</h3>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">Download and unzip the <strong>Quiet Block</strong> folder.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">Open your browser's extension page:<br>
+        <code>chrome://extensions</code> &middot; <code>edge://extensions</code> &middot; <code>opera://extensions</code><br>
+        For Tor/Mullvad: <code>about:debugging#/runtime/this-firefox</code>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">Enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong> (Chromium) or <strong>Load Temporary Add-on</strong> (Firefox), and select the folder.</div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Quiet Block v2.0 &middot; Open source &middot; No data collected
+  </footer>
+</div>

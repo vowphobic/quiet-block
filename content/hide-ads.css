@@ -1,0 +1,152 @@
+/* ===== Google Ads ===== */
+ins.adsbygoogle,
+div[id^="google_ads_"],
+div[id^="div-gpt-ad"],
+iframe[id^="google_ads_"],
+iframe[src*="doubleclick.net"],
+iframe[src*="googlesyndication.com"] {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ===== Common ad containers ===== */
+div[class*="ad-container"],
+div[class*="ad-wrapper"],
+div[class*="ad-slot"],
+div[class*="ad-unit"],
+div[class*="ad-banner"],
+div[class*="adunit"],
+div[class*="adbanner"],
+div[id*="ad-container"],
+div[id*="ad-wrapper"],
+div[id*="ad-slot"],
+div[id*="ad-banner"],
+aside[class*="ad-"],
+section[class*="ad-slot"],
+div[data-ad-slot],
+div[data-ad-unit],
+div[data-dfp],
+div[data-google-query-id] {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ===== Taboola / Outbrain / Revcontent / MGID widgets ===== */
+div[id^="taboola-"],
+div[class*="taboola"],
+div[class*="OUTBRAIN"],
+div[data-widget-id][class*="outbrain"],
+div[id^="rcjsload"],
+div[id^="mgid"],
+#taboola-below-article-thumbnails,
+#taboola-right-rail-thumbnails {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ===== Sticky / overlay ads ===== */
+div[class*="sticky-ad"],
+div[class*="stickyAd"],
+div[class*="adhesion"],
+div[id*="adhesion"],
+div[class*="interstitial-ad"],
+div[id*="interstitial"] {
+  display: none !important;
+}
+
+/* ===== Sponsored content ===== */
+div[class*="sponsored-content"],
+div[class*="sponsored_content"],
+article[class*="sponsored"],
+div[class*="native-ad"],
+div[class*="nativeAd"],
+div[class*="promoted-content"] {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ===== YouTube-specific ===== */
+ytd-display-ad-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-promoted-video-renderer,
+ytd-compact-promoted-video-renderer,
+ytd-banner-promo-renderer,
+ytd-video-masthead-ad-v3-renderer,
+ytd-primetime-promo-renderer,
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+#masthead-ad,
+#player-ads,
+.ytp-ad-overlay-container,
+.ytp-ad-overlay-slot,
+.ytp-ad-text-overlay,
+.ytp-ad-image-overlay,
+.ytp-ad-module,
+.ytp-ad-progress-list,
+.video-ads,
+tp-yt-paper-dialog:has(.ytd-enforcement-message-view-model),
+ytd-merch-shelf-renderer,
+ytd-action-companion-ad-renderer,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+div[id="panels"] ytd-ads-engagement-panel-content-renderer {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ===== Netflix ad-tier ===== */
+[data-uia="ad-overlay"],
+[data-uia="ad-banner"],
+[data-uia="ad-countdown"],
+[class*="ad-break"],
+[class*="AdBreak"],
+[class*="AdContainer"],
+.watch-video--ad-break-container {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ===== Cookie/consent banners (cosmetic only) ===== */
+div[id*="cookie-banner"],
+div[class*="cookie-banner"],
+div[class*="cookie-consent"],
+div[id*="cookie-consent"],
+div[class*="cookieBanner"],
+div[id*="onetrust-banner"],
+div[class*="consent-banner"],
+div[id*="consent-banner"] {
+  display: none !important;
+}
+
+/* ===== Ad iframes ===== */
+iframe[src*="taboola"],
+iframe[src*="outbrain"],
+iframe[src*="adnxs.com"],
+iframe[src*="criteo"],
+iframe[src*="amazon-adsystem"],
+iframe[src*="serving-sys.com"],
+iframe[src*="adform.net"],
+iframe[src*="rubiconproject"],
+iframe[src*="openx.net"],
+iframe[src*="pubmatic"],
+iframe[src*="moatads"],
+iframe[src*="exoclick"],
+iframe[src*="propellerads"],
+iframe[src*="popads"] {
+  display: none !important;
+  height: 0 !important;
+  width: 0 !important;
+}
