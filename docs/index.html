@@ -279,6 +279,38 @@
   }
   .footer a { color: var(--accent); text-decoration: none; }
   .footer a:hover { text-decoration: underline; }
+
+  /* Download button */
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--accent), #4f46e5);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px var(--accent-glow);
+  }
+  .download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px var(--accent-glow);
+  }
+  .download-size {
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    margin-top: 8px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
 </style>
 
 <div class="wrap">
@@ -287,6 +319,10 @@
     <div class="hero-badge">Open Source &middot; Free Forever</div>
     <h1>Block ads.<br><span class="accent">Not your websites.</span></h1>
     <p>A lightweight ad blocker that kills YouTube video ads, Netflix ad-tier interruptions, and 200+ ad networks across the web without breaking a single page.</p>
+    <div class="hero-actions">
+      <a class="download-btn" href="https://github.com/vowphobic/quiet-block/releases/download/v2.0.0/quiet-block-v2.0.zip">&#11015;&#65039; Download Quiet Block</a>
+      <div class="download-size">v2.0 &middot; 11 KB &middot; .zip</div>
+    </div>
   </section>
 
   <div class="stats-bar">
@@ -394,6 +430,7 @@
   </div>
 
   <footer class="footer">
-    Quiet Block v2.0 &middot; Open source &middot; No data collected
+    Quiet Block v2.0 &middot; Open source &middot; No data collected<br>
+    <a href="https://github.com/vowphobic/quiet-block">View on GitHub</a>
   </footer>
 </div>
