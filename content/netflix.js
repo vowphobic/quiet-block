@@ -1,96 +1,44 @@
 (function () {
   "use strict";
 
-  const AD_SELECTORS = [
-    '[data-uia="ad-overlay"]',
-    '[data-uia="ad-banner"]',
-    '[class*="ad-break"]',
-    '[class*="AdBreak"]',
-    '[class*="ad-container"]',
-    '[class*="interstitial"]',
-    '[data-uia="interstitial-container"]',
-    '[class*="billboard-ad"]',
-    ".watch-video--ad-break-container",
-    '[data-uia="ad-countdown"]',
-    '[class*="ad-countdown"]',
-    '[class*="AdContainer"]',
-    '[class*="adBreak"]',
-  ];
+  var isEdge = /edg/i.test(navigator.userAgent);
+  var skipping = false;
 
-  function hideAdElements() {
-    for (const sel of AD_SELECTORS) {
-      try {
-        document.querySelectorAll(sel).forEach((el) => {
-          if (el.style.display !== "none") {
-            el.style.setProperty("display", "none", "important");
-          }
-        });
-      } catch (_) {}
+  function parseAdTime(text) {
+    if (!text) return 0;
+    var parts = text.split(":");
+    if (parts.length === 2) {
+      return parseInt(parts[0]) * 60 + parseInt(parts[1]);
     }
+    return parseInt(text) || 0;
   }
 
-  function skipAdBreak() {
-    const video = document.querySelector("video");
+  function check() {
+    var video = document.querySelector("video");
     if (!video) return;
 
-    const adIndicators = document.querySelectorAll(
-      '[data-uia="ad-overlay"], [class*="ad-break"], [class*="AdBreak"], [class*="ad-countdown"], [data-uia="ad-countdown"]'
-    );
+    var adSpan = document.querySelector('span[class*="mmvz9h"]');
+    var adTime = adSpan ? parseAdTime(adSpan.textContent) : 0;
+    var hasAd = adSpan !== null && adTime > 0;
 
-    if (adIndicators.length > 0) {
-      video.muted = true;
-      video.playbackRate = 16;
+    if (hasAd) {
+      var speed = isEdge ? 3 : 8;
 
-      if (video.duration && isFinite(video.duration)) {
-        const remaining = video.duration - video.currentTime;
-        if (remaining < 120) {
-          video.currentTime = video.duration - 0.1;
-        }
+      if (video.paused) {
+        video.play();
       }
-    }
-  }
 
-  function restoreAfterAd() {
-    const video = document.querySelector("video");
-    if (!video) return;
-
-    const adIndicators = document.querySelectorAll(
-      '[data-uia="ad-overlay"], [class*="ad-break"], [class*="AdBreak"], [class*="ad-countdown"]'
-    );
-
-    if (adIndicators.length === 0 && video.muted && video.playbackRate > 1) {
+      if (!skipping) {
+        video.muted = true;
+        video.playbackRate = speed;
+        skipping = true;
+      }
+    } else if (skipping) {
       video.muted = false;
       video.playbackRate = 1;
+      skipping = false;
     }
   }
 
-  const observer = new MutationObserver(() => {
-    hideAdElements();
-    skipAdBreak();
-    restoreAfterAd();
-  });
-
-  function init() {
-    const target = document.body || document.documentElement;
-    if (target) {
-      observer.observe(target, {
-        childList: true,
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["class", "data-uia"],
-      });
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
-
-  setInterval(() => {
-    hideAdElements();
-    skipAdBreak();
-    restoreAfterAd();
-  }, 500);
+  setInterval(check, 500);
 })();
