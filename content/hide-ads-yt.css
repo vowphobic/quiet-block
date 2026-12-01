@@ -1,0 +1,29 @@
+/* ===== YouTube ad elements only — precise selectors ===== */
+ytd-display-ad-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-promoted-video-renderer,
+ytd-compact-promoted-video-renderer,
+ytd-video-masthead-ad-v3-renderer,
+ytd-primetime-promo-renderer,
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+ytd-action-companion-ad-renderer,
+ytd-merch-shelf-renderer,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+div[id="panels"] ytd-ads-engagement-panel-content-renderer,
+#masthead-ad,
+#player-ads,
+.video-ads,
+.ytp-ad-overlay-container,
+.ytp-ad-overlay-slot,
+.ytp-ad-text-overlay,
+.ytp-ad-image-overlay,
+.ytp-ad-module,
+.ytp-ad-progress-list,
+tp-yt-paper-dialog:has(.ytd-enforcement-message-view-model) {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}

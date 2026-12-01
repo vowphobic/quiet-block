@@ -29,6 +29,16 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
+      "exclude_matches": [
+        "*://*.youtube.com/*",
+        "*://youtube.com/*",
+        "*://m.youtube.com/*",
+        "*://music.youtube.com/*",
+        "*://*.netflix.com/*",
+        "*://netflix.com/*",
+        "*://*.discord.com/*",
+        "*://discord.com/*"
+      ],
       "css": ["content/hide-ads.css"],
       "run_at": "document_start"
     },
@@ -39,6 +49,7 @@
         "*://m.youtube.com/*",
         "*://music.youtube.com/*"
       ],
+      "css": ["content/hide-ads-yt.css"],
       "js": ["content/youtube.js"],
       "run_at": "document_idle"
     },
@@ -47,11 +58,16 @@
         "*://*.netflix.com/*",
         "*://netflix.com/*"
       ],
+      "css": ["content/hide-ads-netflix.css"],
       "js": ["content/netflix.js"],
       "run_at": "document_idle"
     },
     {
       "matches": ["<all_urls>"],
+      "exclude_matches": [
+        "*://*.discord.com/*",
+        "*://discord.com/*"
+      ],
       "js": ["content/generic.js"],
       "run_at": "document_idle"
     }
