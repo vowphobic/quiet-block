@@ -1,44 +1,35 @@
 (function () {
   "use strict";
 
-  var isEdge = /edg/i.test(navigator.userAgent);
   var skipping = false;
-
-  function parseAdTime(text) {
-    if (!text) return 0;
-    var parts = text.split(":");
-    if (parts.length === 2) {
-      return parseInt(parts[0]) * 60 + parseInt(parts[1]);
-    }
-    return parseInt(text) || 0;
-  }
 
   function check() {
     var video = document.querySelector("video");
     if (!video) return;
 
     var adSpan = document.querySelector('span[class*="mmvz9h"]');
-    var adTime = adSpan ? parseAdTime(adSpan.textContent) : 0;
-    var hasAd = adSpan !== null && adTime > 0;
+    var hasAd = adSpan !== null;
 
     if (hasAd) {
-      var speed = isEdge ? 3 : 8;
+      video.muted = true;
+      video.style.visibility = "hidden";
 
-      if (video.paused) {
-        video.play();
+      if (video.duration && isFinite(video.duration)) {
+        video.currentTime = video.duration;
       }
 
+      video.playbackRate = 16;
+
       if (!skipping) {
-        video.muted = true;
-        video.playbackRate = speed;
         skipping = true;
       }
     } else if (skipping) {
       video.muted = false;
       video.playbackRate = 1;
+      video.style.visibility = "";
       skipping = false;
     }
   }
 
-  setInterval(check, 500);
+  setInterval(check, 200);
 })();

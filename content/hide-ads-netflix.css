@@ -1,9 +1,17 @@
-/* ===== Netflix ad-tier: hide ad UI overlays ===== */
+/* ===== Netflix ad-tier: hide everything ad-related ===== */
 span[class*="mmvz9h"],
 [data-uia="ad-overlay"],
 [data-uia="ad-banner"],
 [data-uia="ad-countdown"],
-.watch-video--ad-break-container {
+[data-uia*="ad-"],
+.watch-video--ad-break-container,
+div[class*="ad-break"],
+div[class*="AdBreak"],
+div[class*="adBreak"] {
+  display: none !important;
   visibility: hidden !important;
+  opacity: 0 !important;
   pointer-events: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
 }
